@@ -1,0 +1,41 @@
+import { CheckBox } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { StatusPanel } from "status-panel.slint";
+
+export component MonitorWindow inherits Window {
+    title: "Net Monitor";
+    preferred-width: 540px;
+    preferred-height: 340px;
+    background: Theme.canvas;
+
+    VerticalLayout {
+        padding: Theme.gutter;
+        spacing: 14px;
+
+        Text {
+            text: "Net Monitor";
+            color: Theme.accent;
+            font-weight: 600;
+        }
+
+        Text {
+            text: "イベント履歴";
+            color: Theme.ink;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        warnings := CheckBox {
+            text: "警告のみ表示";
+        }
+
+        StatusPanel {
+            heading: warnings.checked ? "警告はありません" : "イベントはありません";
+            description: "監視データの収集はまだ開始していません。";
+        }
+
+        Rectangle {
+            vertical-stretch: 1;
+        }
+    }
+}

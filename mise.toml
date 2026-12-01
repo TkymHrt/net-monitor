@@ -1,0 +1,49 @@
+[tools]
+rust = "1.100.1"
+cargo-deny = "0.22.2"
+tombi = "1.11.3"
+
+[env]
+_.path = [".tools/slint-1.19.1"]
+SLINT_STYLE = "fluent-light"
+
+[tasks.setup]
+run = ["rustup component add --toolchain 1.100.1 rustfmt clippy", "pwsh -NoProfile -File scripts/setup-ui.ps1", "cargo fetch --locked"]
+
+[tasks.dev]
+run = "cargo run --locked"
+
+[tasks.build]
+run = "cargo build --release --locked"
+
+[tasks.preview]
+env = { SLINT_EMIT_DEBUG_INFO = "1", SLINT_MCP_HOST = "127.0.0.1", SLINT_MCP_PORT = "9316" }
+run = "slint-viewer --auto-reload slint-project.json"
+
+[tasks.screenshot]
+run = "slint-viewer --screenshot target/preview.png slint-project.json"
+
+[tasks.test]
+run = "cargo test --locked --all-targets"
+
+[tasks.audit]
+run = "cargo deny check advisories sources"
+
+[tasks.lint]
+run = ["tombi lint Cargo.toml rust-toolchain.toml mise.toml deny.toml", "cargo clippy --locked --all-targets -- -D warnings", "slint-viewer --check slint-project.json", "pwsh -NoProfile -File scripts/check-boundaries.ps1"]
+
+[tasks.fmt]
+run = ["cargo fmt --all", "tombi format Cargo.toml rust-toolchain.toml mise.toml deny.toml", "pwsh -NoProfile -File scripts/format-ui.ps1"]
+
+[tasks.fmt-check]
+run = ["cargo fmt --all --check", "tombi format --check Cargo.toml rust-toolchain.toml mise.toml deny.toml", "pwsh -NoProfile -File scripts/format-ui.ps1 -Check"]
+
+[tasks.check]
+depends = ["fmt-check", "lint", "test", "audit", "ui-test"]
+
+[tasks.ui-test]
+run = "pwsh -NoProfile -File scripts/test-ui.ps1"
+
+[tasks.inspect]
+env = { SLINT_BACKEND = "headless", SLINT_EMIT_DEBUG_INFO = "1", SLINT_MCP_HOST = "127.0.0.1", SLINT_MCP_PORT = "9315" }
+run = "cargo run --locked --profile dev-mcp --features slint/mcp"

@@ -1,0 +1,18 @@
+[package]
+name = "net-monitor"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[dependencies]
+slint = { version = "=1.19.1", default-features = false, features = ["accessibility", "backend-winit", "compat-1-18", "renderer-software", "std"] }
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+[profile.release]
+strip = "debuginfo"
+
+[profile.dev-mcp]
+inherits = "dev"

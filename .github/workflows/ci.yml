@@ -1,0 +1,23 @@
+name: Windows quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v6.1.0
+      - uses: jdx/mise-action@v3.6.3
+        with:
+          version: 2026.11.2
+      - name: Verify action locks
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh extension install github/gh-actions-lock --pin v0.4.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          gh actions-lock --verify
+      - run: mise run setup
+      - run: mise run check
+      - run: mise run build

@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "skills": {
+    "gh-actions-lock": {
+      "source": "github/gh-actions-lock",
+      "commit": "51e225430bcfc2a0fd314efe2c24072dcf57f24e",
+      "sourceType": "github",
+      "skillPath": "skills/gh-actions-lock/SKILL.md",
+      "computedHash": "46e8f5e1205b357494763d02d5c3595f12e0a769c21f9a51f179bb1bdaff7ac5"
+    },
+    "rust-best-practices": {
+      "source": "morganlinton/BeautifulRust",
+      "commit": "b9718436d77ee7bcf17cdcb6aa27628feb95d97a",
+      "sourceType": "github",
+      "skillPath": "skills/rust-best-practices/SKILL.md",
+      "computedHash": "313bea7637531b7f6fe60798bed2108e49594914d4db44e303b7d2312868b3d1"
+    },
+    "rust-review": {
+      "source": "morganlinton/BeautifulRust",
+      "commit": "b9718436d77ee7bcf17cdcb6aa27628feb95d97a",
+      "sourceType": "github",
+      "skillPath": "skills/rust-review/SKILL.md",
+      "computedHash": "a12087e797445bac38dc7c0b3e7441cb515fe7decb31ed983fcf24008c0523c1"
+    },
+    "slint": {
+      "source": "slint-ui/ai-plugins",
+      "commit": "c2991ef3275c01ff92e74e44fecd623ec6aca621",
+      "sourceType": "github",
+      "skillPath": "skills/slint/SKILL.md",
+      "computedHash": "963937e48cb017008dfd9c153e26069e278a3ee7504e7958ef753fd48a5e6275"
+    },
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "b9f48bb1bfda323a5fc64a9f0fdcb9870183be88",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "computedHash": "c41b23c3e265d2331b40a33813f5fd163f4a93063d934f9adbc863874a6c141d"
+    }
+  }
+}

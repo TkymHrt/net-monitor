@@ -1,0 +1,29 @@
+import { Theme } from "theme.slint";
+
+export component StatusPanel inherits Rectangle {
+    in property <string> heading;
+    in property <string> description;
+    background: Theme.surface;
+    border-radius: 8px;
+
+    VerticalLayout {
+        padding: Theme.gutter;
+        spacing: 8px;
+
+        Text {
+            text: root.heading;
+            accessible-role: text;
+            accessible-label: root.heading;
+            font-size: 20px;
+            font-weight: 600;
+            color: Theme.ink;
+        }
+
+        Text {
+            text: root.description;
+            font-size: 16px;
+            color: Theme.muted;
+            wrap: word-wrap;
+        }
+    }
+}
